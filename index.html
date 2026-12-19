@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#527cb7" />
+    <meta
+      name="description"
+      content="An immersive weather dashboard. Sample weather and forecasts for Yerevan, Armenia."
+    />
+    <title>WeatherNow · Follow the sky</title>
+    <link rel="preload" as="image" href="assets/sunny-1.webp" />
+    <link rel="preload" as="image" href="assets/sunny-2.webp" />
+    <link rel="preload" as="image" href="assets/sunny-3.webp" />
+    <link rel="preload" as="image" href="assets/sunny-4.webp" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" aria-hidden="true" class="svg-defs">
+      <defs>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m16 16 5 5" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+          <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </symbol>
+        <symbol id="i-wind" viewBox="0 0 24 24">
+          <path
+            d="M3 8h12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 1-3 3M4 16h6a3 3 0 1 1-3 3"
+          />
+        </symbol>
+        <symbol id="i-sunrise" viewBox="0 0 24 24">
+          <path
+            d="M3 19h18M1 22h22M6 17a6 6 0 0 1 12 0M12 2v6m-3-3 3-3 3 3M3 10l2 2m16-2-2 2"
+          />
+        </symbol>
+        <symbol id="i-sunset" viewBox="0 0 24 24">
+          <path
+            d="M3 19h18M1 22h22M6 17a6 6 0 0 1 12 0M12 2v6m-3-3 3 3 3-3M3 10l2 2m16-2-2 2"
+          />
+        </symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+          />
+        </symbol>
+        <symbol id="i-drop" viewBox="0 0 24 24">
+          <path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z" />
+          <path d="M8 15a4 4 0 0 0 4 4" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+          <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-cloud" viewBox="0 0 24 24">
+          <path d="M6 19a5 5 0 0 1-.5-10A7 7 0 0 1 19 10a4.5 4.5 0 0 1-.5 9Z" />
+        </symbol>
+        <symbol id="i-partly" viewBox="0 0 24 24">
+          <path d="M12 1v2m8 6h3M4 3l2 2m13-2-2 2" stroke="#ffdf68" />
+          <path d="M6 10a6 6 0 1 1 11 3" stroke="#ffdf68" />
+          <path
+            d="M6 21a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.5 4.5 0 1 1 1 9Z"
+            fill="#bcddff"
+            fill-opacity=".45"
+          />
+        </symbol>
+        <symbol id="i-rain" viewBox="0 0 24 24">
+          <path d="M5 15a4 4 0 0 1 0-8 6 6 0 0 1 11-1 4.5 4.5 0 1 1 1 9Z" />
+          <path d="m7 18-1 3m6-3-1 3m6-3-1 3" stroke="#bcddff" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="sky" aria-hidden="true">
+      <div class="skywash"></div>
+      <div class="sunlight"></div>
+    </div>
+    <main class="shell">
+      <header>
+        <a class="brand" href="#" aria-label="WeatherNow home"
+          ><svg class="icon"><use href="#i-partly" /></svg
+          ><span>Weather<span>Now</span></span></a
+        >
+        <div class="actions">
+          <div class="unit-toggle" aria-label="Temperature unit">
+            <button disabled class="active" id="celsius" aria-pressed="true">°C</button
+            ><button disabled id="fahrenheit" aria-pressed="false">°F</button>
+          </div>
+          <button class="search-open" id="open-search" popovertarget="search-modal">
+            <svg class="icon"><use href="#i-search" /></svg
+            ><span>Explore a city</span
+            ><span class="sr-only">Search weather</span>
+          </button>
+        </div>
+      </header>
+      <section class="hero" id="hero" aria-label="Current weather">
+        <p class="date">
+          <span id="date">Tuesday 15 December</span
+          ><span class="location-separator" aria-hidden="true">·</span
+          ><span class="hero-location" id="hero-city">Yerevan, Armenia</span>
+        </p>
+        <div class="current-weather">
+          <div class="current-row">
+            <div class="temperature">
+              <span id="temperature">26</span><span class="deg">°</span>
+            </div>
+            <div class="high-low">
+              <span><i>H</i><b id="high">28°</b></span
+              ><span><i>L</i><b id="low">18°</b></span>
+            </div>
+          </div>
+          <p class="feels">Feels like <strong id="feels">27°</strong></p>
+          <h1 class="condition" id="condition">Sunny</h1>
+          <div class="hero-badge">
+            <span></span
+            ><span id="data-status">Sunny demo · sample weather</span>
+          </div>
+        </div>
+
+        <button id="sunny-hello" type="button" aria-label="Replay Sunny’s five waves" title="Replay Sunny’s greeting">
+          <svg class="sunny-viewport" viewBox="0 0 300 362" aria-hidden="true">
+            <g class="sunny-frames">
+              <image href="assets/sunny-1.webp" y="0" width="3000" height="3258" />
+              <image href="assets/sunny-2.webp" y="3258" width="3000" height="3258" />
+              <image href="assets/sunny-3.webp" y="6516" width="3000" height="3258" />
+              <image href="assets/sunny-4.webp" y="9774" width="3000" height="362" />
+            </g>
+          </svg>
+        </button>
+      </section>
+      <div class="forecast-stack">
+        <details class="forecast glass">
+          <summary class="forecast-head">
+            <div class="forecast-heading">
+              <h2>Hourly forecast</h2>
+              <p>24 hours · A little look ahead</p>
+            </div>
+            <div class="preview-hours" id="hourly-preview">
+              <div class="mini-weather"><span>Now</span><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><strong>26°</strong></div>
+              <div class="mini-weather"><span>13:00</span><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><strong>28°</strong></div>
+              <div class="mini-weather"><span>16:00</span><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><strong>27°</strong></div>
+              <div class="mini-weather"><span>19:00</span><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><strong>25°</strong></div>
+              <div class="mini-weather"><span>22:00</span><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><strong>22°</strong></div>
+              <div class="mini-weather"><span>01:00</span><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><strong>19°</strong></div>
+            </div>
+            <span class="expand-circle" aria-hidden="true">+</span>
+          </summary>
+          <div class="forecast-body" id="hourly-body">
+            <div class="hourly-grid" id="hourly-grid">
+              <article class="hour"><p>Now</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>26°</b><small>0% rain</small></article>
+              <article class="hour"><p>11:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>28°</b><small>0% rain</small></article>
+              <article class="hour"><p>12:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>28°</b><small>0% rain</small></article>
+              <article class="hour"><p>13:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>28°</b><small>0% rain</small></article>
+              <article class="hour"><p>14:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>28°</b><small>0% rain</small></article>
+              <article class="hour"><p>15:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>28°</b><small>0% rain</small></article>
+              <article class="hour"><p>16:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>27°</b><small>0% rain</small></article>
+              <article class="hour"><p>17:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>27°</b><small>0% rain</small></article>
+              <article class="hour"><p>18:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>26°</b><small>0% rain</small></article>
+              <article class="hour"><p>19:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>25°</b><small>0% rain</small></article>
+              <article class="hour"><p>20:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>24°</b><small>0% rain</small></article>
+              <article class="hour"><p>21:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>23°</b><small>0% rain</small></article>
+              <article class="hour"><p>22:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>22°</b><small>0% rain</small></article>
+              <article class="hour"><p>23:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>21°</b><small>0% rain</small></article>
+              <article class="hour"><p>00:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>20°</b><small>0% rain</small></article>
+              <article class="hour"><p>01:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>19°</b><small>0% rain</small></article>
+              <article class="hour"><p>02:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>18°</b><small>0% rain</small></article>
+              <article class="hour"><p>03:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>18°</b><small>0% rain</small></article>
+              <article class="hour"><p>04:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>18°</b><small>0% rain</small></article>
+              <article class="hour"><p>05:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>19°</b><small>0% rain</small></article>
+              <article class="hour"><p>06:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>20°</b><small>0% rain</small></article>
+              <article class="hour"><p>07:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>22°</b><small>0% rain</small></article>
+              <article class="hour"><p>08:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>24°</b><small>0% rain</small></article>
+              <article class="hour"><p>09:00</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><b>25°</b><small>0% rain</small></article>
+            </div>
+          </div>
+        </details>
+        <details class="forecast glass">
+          <summary class="forecast-head">
+            <div class="forecast-heading">
+              <h2>7-day forecast</h2>
+              <p>The week, at a glance</p>
+            </div>
+            <div class="week-preview">
+              <span id="week-summary">A brighter week ahead</span
+              ><svg
+                viewBox="-2 -20 704 64"
+                fill="none"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="lineGrad">
+                    <stop stop-color="#bcddff" />
+                    <stop offset=".55" stop-color="#ffdf68" />
+                    <stop offset="1" stop-color="#bcddff" stop-opacity=".4" />
+                  </linearGradient>
+                </defs>
+                <path
+                  id="week-path"
+                  d="M0 31Q60 45 116 22T233 22T350 10T467 18T584 8T700 23"
+                  stroke="url(#lineGrad)"
+                  stroke-width="2"
+                />
+              </svg>
+            </div>
+            <span class="expand-circle" aria-hidden="true">+</span>
+          </summary>
+          <div class="forecast-body" id="weekly-body">
+            <div class="week-grid" id="week-grid">
+              <article class="day-card forecast-card"><h3>Today</h3><p>Sunny</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><strong>28°<span>18°</span></strong><small>0% rain</small></article>
+              <article class="day-card forecast-card"><h3>Wed</h3><p>Sunny</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><strong>29°<span>19°</span></strong><small>0% rain</small></article>
+              <article class="day-card forecast-card"><h3>Thu</h3><p>Sunny</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><strong>27°<span>17°</span></strong><small>0% rain</small></article>
+              <article class="day-card forecast-card"><h3>Fri</h3><p>Sunny</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><strong>28°<span>18°</span></strong><small>0% rain</small></article>
+              <article class="day-card forecast-card"><h3>Sat</h3><p>Sunny</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><strong>30°<span>20°</span></strong><small>0% rain</small></article>
+              <article class="day-card forecast-card"><h3>Sun</h3><p>Sunny</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><strong>29°<span>19°</span></strong><small>0% rain</small></article>
+              <article class="day-card forecast-card"><h3>Mon</h3><p>Sunny</p><svg class="weather-icon sunny" aria-hidden="true"><use href="#i-sun"/></svg><strong>28°<span>18°</span></strong><small>0% rain</small></article>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="weather-cards">
+        <aside class="sidebar glass">
+          <div class="side-title">
+            <span class="eyebrow">The wind outside</span
+            ><svg class="icon"><use href="#i-wind" /></svg>
+          </div>
+          <div class="wind-number">
+            <span id="wind">8</span> <small>km/h</small>
+          </div>
+          <p class="wind-caption" id="wind-description">A gentle breeze</p>
+          <svg
+            class="wind-drawing"
+            viewBox="0 0 180 80"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              class="wind-line"
+              d="M2 25h108q24 0 24-13t-14-10q-12 1-12 11"
+            />
+            <path
+              class="wind-line"
+              d="M18 40h138q20 0 20 14t-15 14q-12 0-12-10"
+            />
+            <path class="wind-line" d="M1 57h91q20 0 20 12t-14 10" />
+          </svg>
+          <div class="wind-meta">
+            <span id="wind-direction">From the west</span
+            ><span>Gusts <b id="gusts">12 km/h</b></span>
+          </div>
+          <label class="more-button">
+            <input type="checkbox" class="sr-only" id="more-details" aria-controls="details-panel" />
+            Weather details <span class="plus" aria-hidden="true">+</span>
+          </label>
+        </aside>
+        <section class="sun-panel glass">
+          <h2>Sunrise & sunset</h2>
+          <svg
+            class="sun-arc"
+            viewBox="0 0 200 100"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M14 82Q100-45 186 82"
+              stroke="#fff3ad47"
+              stroke-dasharray="3 5"
+            />
+            <path
+              d="M14 82Q100-45 186 82"
+              stroke="url(#arcGrad)"
+              stroke-width="2"
+            />
+            <defs>
+              <radialGradient id="sunCore">
+                <stop offset=".35" stop-color="#fff3ad" />
+                <stop offset="1" stop-color="#ffce39" />
+              </radialGradient>
+              <linearGradient id="arcGrad">
+                <stop stop-color="#ffdf68" stop-opacity=".1" />
+                <stop offset=".55" stop-color="#ffdf68" />
+                <stop offset="1" stop-color="#ffdf68" stop-opacity=".1" />
+              </linearGradient>
+            </defs>
+            <path d="M2 83h196" stroke="#fff3ad38" />
+            <circle class="travel-sun" r="7" />
+            <circle cx="14" cy="82" r="3" fill="#ffdf68" />
+            <circle cx="186" cy="82" r="3" fill="#ffdf68" />
+          </svg>
+          <div class="sun-times">
+            <div class="sun-time">
+              <svg class="icon"><use href="#i-sunrise" /></svg>
+              <div>
+                <span>Sunrise</span><strong id="sunrise">08:14 AM</strong>
+              </div>
+            </div>
+            <div class="sun-time">
+              <svg class="icon"><use href="#i-sunset" /></svg>
+              <div>
+                <span>Sunset</span><strong id="sunset">05:36 PM</strong>
+              </div>
+            </div>
+          </div>
+          <div class="daylight">
+            <span>Daylight</span><strong id="daylight">9h 22m</strong>
+          </div>
+        </section>
+      </div>
+      <section
+        id="details-panel"
+        class="detail-panel"
+        aria-label="Detailed weather"
+      >
+        <article class="metric glass">
+          <h2>UV index</h2>
+          <svg class="icon"><use href="#i-sun" /></svg>
+          <div class="metric-value" id="uv">5 <small>Moderate</small></div>
+          <div class="uv-bar"></div>
+          <p>Today's maximum UV index</p>
+        </article>
+        <article class="metric glass">
+          <h2>Humidity</h2>
+          <svg class="icon"><use href="#i-drop" /></svg>
+          <div class="metric-value">
+            <span id="humidity">42</span><small>%</small>
+          </div>
+          <p id="humidity-note">A little moisture in the air</p>
+        </article>
+        <article class="metric glass">
+          <h2>Visibility</h2>
+          <svg class="icon"><use href="#i-eye" /></svg>
+          <div class="metric-value">
+            <span id="visibility">30</span><small>km</small>
+          </div>
+          <p id="visibility-note">A clear view of the world</p>
+        </article>
+      </section>
+    </main>
+    <div
+      id="search-modal"
+      class="modal"
+      role="dialog"
+      popover="auto"
+      aria-labelledby="search-title"
+    >
+      <div class="search-dialog">
+        <button
+          class="close-modal"
+          id="close-search" popovertarget="search-modal" popovertargetaction="hide"
+          aria-label="Close city search"
+        >
+          ×</button
+        ><span class="eyebrow">Five demo cities</span>
+        <h2 id="search-title">Where shall we wander?</h2>
+        <div class="city-search">
+          <form id="search-form" class="search-form">
+            <svg class="icon"><use href="#i-search" /></svg
+            ><label for="city-input" class="sr-only">Search for a city</label
+            ><input
+              id="city-input" autofocus
+              placeholder="Search Yerevan, Paris, Tokyo…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="search-submit" type="submit" disabled>Explore</button>
+          </form>
+        </div>
+        <div class="globe-wrap">
+          <picture>
+            <source media="(prefers-reduced-motion: reduce)" srcset="assets/globe.png" />
+            <img src="assets/globe.gif" alt="" width="420" height="420" />
+          </picture>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
