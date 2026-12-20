@@ -1403,6 +1403,49 @@ header {
 .weather-cards .wind-meta {
   margin-top: 10px;
 }
+.more-weather {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.more-weather span {
+  color: var(--accent);
+  font-size: 21px;
+  line-height: 1;
+}
+.more-weather:focus-within { outline: 2px solid white; }
+.more-weather input:checked + span { transform: rotate(45deg); }
+#weather-details {
+  display: none;
+  gap: 12px;
+}
+.shell:has(.more-weather input:checked) #weather-details {
+  display: grid;
+}
+.weather-metric {
+  position: relative;
+  padding: 20px 22px;
+}
+.weather-metric h2 {
+  font-size: 16px;
+  font-weight: 400;
+  margin: 0 0 12px;
+}
+.weather-metric .icon {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+.weather-metric .metric-value { font-size: 34px; }
+.weather-metric small { font-size: 19px; margin-left: 4px; }
+.weather-metric p { margin: 9px 0 0; font-size: 13px; color: var(--muted); }
 .weather-cards .sun-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);

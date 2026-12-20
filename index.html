@@ -240,6 +240,10 @@
             <span id="wind-direction">From the west</span
             ><span>Gusts <b id="gusts">12 km/h</b></span>
           </div>
+          <label class="more-weather">
+            <input class="sr-only" type="checkbox" aria-controls="weather-details" />
+            See more details <span aria-hidden="true">+</span>
+          </label>
         </aside>
         <section class="sun-panel glass">
           <h2>Sunrise & sunset</h2>
@@ -294,6 +298,26 @@
           </div>
         </section>
       </div>
+      <section id="weather-details" aria-label="Weather details">
+        <article class="weather-metric glass">
+          <h2>Humidity</h2>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2S5 10 5 15a7 7 0 0 0 14 0C19 10 12 2 12 2Z" />
+            <path d="M8 15a4 4 0 0 0 4 4" />
+          </svg>
+          <div class="metric-value"><span id="humidity">42</span><small>%</small></div>
+          <p>A little moisture in the air</p>
+        </article>
+        <article class="weather-metric glass">
+          <h2>Visibility</h2>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          <div class="metric-value"><span id="visibility">30</span><small>km</small></div>
+          <p>A clear view of the world</p>
+        </article>
+      </section>
     </main>
     <div
       id="search-modal"
@@ -317,6 +341,7 @@
             ><label for="city-input" class="sr-only">Search for a city</label
             ><input
               id="city-input" autofocus
+              aria-label="Search for a city"
               placeholder="Search Yerevan, Paris, Tokyo…"
               autocomplete="off"
               spellcheck="false"
