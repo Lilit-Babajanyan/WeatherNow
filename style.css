@@ -227,19 +227,6 @@ header {
   color: var(--ink);
   font-weight: 500;
 }
-.more-button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  font-size: 13px;
-  padding: 20px 0 0;
-}
-.plus {
-  font-size: 21px;
-  font-weight: 300;
-  color: var(--accent);
-}
 .date {
   display: flex;
   flex-wrap: wrap;
@@ -561,58 +548,6 @@ details[open] .forecast-body {
   color: var(--cyan);
   margin-top: 14px;
 }
-.detail-panel {
-  display: none;
-  margin: 0 0 22px;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.shell:has(#more-details:checked) .detail-panel {
-  display: grid;
-  animation: reveal 0.4s ease;
-}
-.metric {
-  padding: 24px;
-  min-height: 145px;
-  position: relative;
-}
-.metric h2 {
-  font-weight: 400;
-  font-size: 15px;
-  color: var(--muted);
-  margin: 0 0 19px;
-}
-.metric-value {
-  font:
-    400 35px Manrope,
-    sans-serif;
-  letter-spacing: -1px;
-}
-.metric-value small {
-  font-size: 17px;
-  color: var(--muted);
-  margin-left: 4px;
-}
-.metric .icon {
-  position: absolute;
-  right: 24px;
-  top: 24px;
-  color: var(--accent);
-  width: 26px;
-  height: 26px;
-}
-.metric p {
-  color: var(--muted);
-  font-size: 12px;
-  margin: 10px 0 0;
-}
-.uv-bar {
-  width: 100%;
-  height: 4px;
-  border-radius: 5px;
-  background: linear-gradient(90deg, #87bba7, #e5ca71, #e9953f, #956f87);
-  margin-top: 16px;
-}
 .weather-icon {
   fill: none;
   stroke: currentColor;
@@ -885,10 +820,6 @@ body:has(.modal:popover-open) {
     grid-column: 1/-1;
     margin-top: 10px;
   }
-  .more-button {
-    grid-column: 1/-1;
-    padding-top: 12px;
-  }
   .temperature {
     font-size: 105px;
   }
@@ -1082,23 +1013,6 @@ body:has(.modal:popover-open) {
     min-width: 55px;
     text-align: right;
   }
-  .detail-panel {
-    gap: 9px;
-    grid-template-columns: 1fr;
-  }
-  .metric {
-    padding: 20px;
-    min-height: 130px;
-  }
-  .metric h2 {
-    margin-bottom: 10px;
-  }
-  .metric-value {
-    font-size: 30px;
-  }
-  .metric p {
-    margin-top: 6px;
-  }
 .modal {
     padding: 8px;
   }
@@ -1178,10 +1092,9 @@ body:has(.modal:popover-open) {
 .sky::before {
   content: "";
   position: absolute;
-  inset: 0;
-}
-.sky::before {
-  background: var(--sky-image) center / max(106%, 81vh) 106% no-repeat;
+  /* Keep both edges covered throughout the horizontal drift. */
+  inset: 0 -3%;
+  background: var(--sky-image) center / max(100%, 81vh) 106% no-repeat;
   filter: saturate(1.2) brightness(1.07);
   animation: sky-drift 36s ease-in-out infinite alternate;
 }
@@ -1512,15 +1425,11 @@ header {
   margin: 0;
   align-self: center;
 }
-.weather-cards .wind-meta,
-.weather-cards .more-button {
+.weather-cards .wind-meta {
   grid-column: 1 / -1;
 }
 .weather-cards .wind-meta {
   margin-top: 10px;
-}
-.weather-cards .more-button {
-  padding-top: 12px;
 }
 .weather-cards .sun-panel {
   display: grid;
@@ -2091,12 +2000,11 @@ body {
   .wind-caption { margin: 0; }
   .weather-cards .wind-drawing { height: clamp(42px, 6dvh, 68px); }
   .weather-cards .wind-meta { margin-top: var(--space); }
-  .weather-cards :is(.wind-meta, .more-button, .daylight) {
+  .weather-cards :is(.wind-meta, .daylight) {
     padding-top: clamp(4px, .85dvh, 12px);
   }
   .sun-arc { height: clamp(58px, 10dvh, 96px); }
   .weather-cards .sun-times { gap: 6px; }
-  .detail-panel { margin: 0; }
 }
 
 /* Preserve the two stacked forecast rows in shorter windows. */
@@ -2114,10 +2022,8 @@ body {
 
 /* Week 1 static controls */
 .search-submit:disabled { opacity: 1; cursor: default; }
-.forecast-head, .more-button { cursor: pointer; }
+.forecast-head { cursor: pointer; }
 .forecast-head::-webkit-details-marker { display: none; }
-.more-button:focus-within { outline: 2px solid white; }
-#more-details:checked ~ .plus { transform: rotate(45deg); }
 
 .modal[popover] {
   margin: 0;

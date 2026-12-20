@@ -47,14 +47,6 @@
             d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
           />
         </symbol>
-        <symbol id="i-drop" viewBox="0 0 24 24">
-          <path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z" />
-          <path d="M8 15a4 4 0 0 0 4 4" />
-        </symbol>
-        <symbol id="i-eye" viewBox="0 0 24 24">
-          <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z" />
-          <circle cx="12" cy="12" r="3" />
-        </symbol>
         <symbol id="i-cloud" viewBox="0 0 24 24">
           <path d="M6 19a5 5 0 0 1-.5-10A7 7 0 0 1 19 10a4.5 4.5 0 0 1-.5 9Z" />
         </symbol>
@@ -251,10 +243,6 @@
             <span id="wind-direction">From the west</span
             ><span>Gusts <b id="gusts">12 km/h</b></span>
           </div>
-          <label class="more-button">
-            <input type="checkbox" class="sr-only" id="more-details" aria-controls="details-panel" />
-            Weather details <span class="plus" aria-hidden="true">+</span>
-          </label>
         </aside>
         <section class="sun-panel glass">
           <h2>Sunrise & sunset</h2>
@@ -309,35 +297,6 @@
           </div>
         </section>
       </div>
-      <section
-        id="details-panel"
-        class="detail-panel"
-        aria-label="Detailed weather"
-      >
-        <article class="metric glass">
-          <h2>UV index</h2>
-          <svg class="icon"><use href="#i-sun" /></svg>
-          <div class="metric-value" id="uv">5 <small>Moderate</small></div>
-          <div class="uv-bar"></div>
-          <p>Today's maximum UV index</p>
-        </article>
-        <article class="metric glass">
-          <h2>Humidity</h2>
-          <svg class="icon"><use href="#i-drop" /></svg>
-          <div class="metric-value">
-            <span id="humidity">42</span><small>%</small>
-          </div>
-          <p id="humidity-note">A little moisture in the air</p>
-        </article>
-        <article class="metric glass">
-          <h2>Visibility</h2>
-          <svg class="icon"><use href="#i-eye" /></svg>
-          <div class="metric-value">
-            <span id="visibility">30</span><small>km</small>
-          </div>
-          <p id="visibility-note">A clear view of the world</p>
-        </article>
-      </section>
     </main>
     <div
       id="search-modal"
