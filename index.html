@@ -9,6 +9,7 @@
       content="An immersive weather dashboard. Sample weather and forecasts for Yerevan, Armenia."
     />
     <title>WeatherNow · Follow the sky</title>
+    <link rel="preload" as="image" href="assets/globe.png" />
     <link rel="preload" as="image" href="assets/sunny-1.webp" />
     <link rel="preload" as="image" href="assets/sunny-2.webp" />
     <link rel="preload" as="image" href="assets/sunny-3.webp" />
@@ -323,10 +324,11 @@
             <button class="search-submit" type="submit" disabled>Explore</button>
           </form>
         </div>
-        <div class="globe-wrap">
+        <div class="globe-wrap" aria-hidden="true">
           <picture>
             <source media="(prefers-reduced-motion: reduce)" srcset="assets/globe.png" />
-            <img src="assets/globe.gif" alt="" width="420" height="420" />
+            <img src="assets/globe.gif" alt="" width="720" height="720"
+              loading="eager" decoding="async" />
           </picture>
         </div>
       </div>
